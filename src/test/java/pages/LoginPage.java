@@ -1,4 +1,4 @@
-package com.example.ecommerce_junit_demo.pages;
+package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -74,5 +74,8 @@ public class LoginPage {
         } catch (Exception e) {
             return "";
         }
+    }
+    public boolean isLoginButtonDisplayed() {
+        return driver.findElement(loginButton).isDisplayed();
     }
 }

@@ -1,6 +1,11 @@
-import com.example.ecommerce_junit_demo.pages.*;
+package tests;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import pages.CartPage;
+import pages.CheckoutPage;
+import pages.InventoryPage;
+import pages.LoginPage;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 

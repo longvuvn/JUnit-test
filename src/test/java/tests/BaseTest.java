@@ -1,4 +1,4 @@
-
+package tests;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -38,7 +38,6 @@ public abstract class BaseTest {
         js.executeScript("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})");
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(3));
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
-
     }
 
     @AfterEach

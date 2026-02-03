@@ -1,14 +1,17 @@
-import com.example.ecommerce_junit_demo.pages.InventoryPage;
-import com.example.ecommerce_junit_demo.pages.LoginPage;
+package tests;
+
+import pages.InventoryPage;
+import pages.LoginPage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import java.util.List;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 
 @DisplayName("Chức năng 3: Sắp xếp và lọc sản phẩm")
 public class SortFilterTests extends BaseTest{
+
     @Test
     @DisplayName("Sắp xếp sản phẩm theo tên A-Z")
     void testSortProductsByNameAZ() {
@@ -22,7 +25,7 @@ public class SortFilterTests extends BaseTest{
         inventoryPage.sortBy("Name (A to Z)");
         slowDown();
         List<String> productNames = inventoryPage.getAllProductNames();
-        assertTrue(productNames.size() > 0, "Phải có sản phẩm");
+        assertFalse(productNames.isEmpty(), "Phải có sản phẩm");
         slowDown();
 
         // Kiểm tra sản phẩm đầu tiên

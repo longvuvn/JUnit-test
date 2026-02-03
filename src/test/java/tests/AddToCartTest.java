@@ -1,6 +1,8 @@
-import com.example.ecommerce_junit_demo.pages.CartPage;
-import com.example.ecommerce_junit_demo.pages.InventoryPage;
-import com.example.ecommerce_junit_demo.pages.LoginPage;
+package tests;
+
+import pages.CartPage;
+import pages.InventoryPage;
+import pages.LoginPage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

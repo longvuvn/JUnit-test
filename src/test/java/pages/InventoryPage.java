@@ -1,4 +1,4 @@
-package com.example.ecommerce_junit_demo.pages;
+package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -24,14 +24,13 @@ public class InventoryPage {
     private final By pageTitle = By.cssSelector(".title");
     private final By sortDropdown = By.cssSelector(".product_sort_container");
     private final By addToCartBtn = By.id("add-to-cart-sauce-labs-backpack");
-    private final By cartIcon = By.className("shopping_cart_link");
     private final By backpackBtn = By.id("add-to-cart-sauce-labs-backpack");
     private final By bikeLightBtn = By.id("add-to-cart-sauce-labs-bike-light");
     private final By tshirtBtn = By.id("add-to-cart-sauce-labs-bolt-t-shirt");
 
     public InventoryPage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(2));
     }
 
     public boolean isInventoryPageDisplayed() {
@@ -68,8 +67,6 @@ public class InventoryPage {
         WebElement dropdown = driver.findElement(sortDropdown);
         Select select = new Select(dropdown);
         select.selectByVisibleText(option);
-
-        // Đợi trang reload sau khi sort
         try {
             Thread.sleep(500);
         } catch (InterruptedException e) {
@@ -108,7 +105,7 @@ public class InventoryPage {
         driver.findElement(shoppingCartLink).click();
     }
 
-    // Thêm sản phẩm vào giỏ
+
     public void addProductToCart() {
         driver.findElement(addToCartBtn).click();
     }

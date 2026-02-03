@@ -1,7 +1,8 @@
-import com.example.ecommerce_junit_demo.pages.InventoryPage;
-import com.example.ecommerce_junit_demo.pages.LoginPage;
+package tests;
+
+import pages.InventoryPage;
+import pages.LoginPage;
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
