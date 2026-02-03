@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class InventoryPage {
+
     private final WebDriver driver;
     private final WebDriverWait wait;
     private final By inventoryItems = By.cssSelector(".inventory_item");
@@ -24,6 +25,9 @@ public class InventoryPage {
     private final By sortDropdown = By.cssSelector(".product_sort_container");
     private final By addToCartBtn = By.id("add-to-cart-sauce-labs-backpack");
     private final By cartIcon = By.className("shopping_cart_link");
+    private final By backpackBtn = By.id("add-to-cart-sauce-labs-backpack");
+    private final By bikeLightBtn = By.id("add-to-cart-sauce-labs-bike-light");
+    private final By tshirtBtn = By.id("add-to-cart-sauce-labs-bolt-t-shirt");
 
     public InventoryPage(WebDriver driver) {
         this.driver = driver;
@@ -108,4 +112,11 @@ public class InventoryPage {
     public void addProductToCart() {
         driver.findElement(addToCartBtn).click();
     }
+
+    public void addMultipleProducts() {
+        driver.findElement(backpackBtn).click();
+        driver.findElement(bikeLightBtn).click();
+        driver.findElement(tshirtBtn).click();
+    }
+
 }

@@ -19,6 +19,9 @@ public class CheckoutPage {
     private final By continueBtn = By.id("continue");
     private final By finishBtn = By.id("finish");
     private final By completeHeader = By.className("complete-header");
+    private final By errorMsg = By.cssSelector("h3[data-test='error']");
+    private final By cancelBtn = By.id("cancel");
+
 
     public CheckoutPage(WebDriver driver) {
         this.driver = driver;
@@ -52,4 +55,21 @@ public class CheckoutPage {
             return false;
         }
     }
+
+    public boolean isErrorDisplayed() {
+        try {
+            return wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(errorMsg)
+            ).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public void clickCancel() {
+        wait.until(
+                ExpectedConditions.elementToBeClickable(cancelBtn)
+        ).click();
+    }
+
 }
