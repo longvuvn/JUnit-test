@@ -48,4 +48,13 @@ public abstract class BaseTest {
             driver.quit();
         }
     }
+
+    protected void slowDown() {
+        try {
+            Thread.sleep(1500);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
 }

@@ -14,14 +14,21 @@ public class LoginTest extends BaseTest{
     void testLoginSuccess() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(BASE_URL);
+        slowDown();
+
+
         loginPage.login("standard_user", "secret_sauce");
+        slowDown();
 
         assertTrue(loginPage.isLoginSuccessful(),
                 "Đăng nhập thành công phải chuyển đến trang sản phẩm");
 
+        slowDown();
+
         InventoryPage inventoryPage = new InventoryPage(driver);
         assertTrue(inventoryPage.isInventoryPageDisplayed(),
                 "Trang Products phải hiển thị sau khi đăng nhập");
+        slowDown();
     }
 
     @Test
@@ -29,12 +36,16 @@ public class LoginTest extends BaseTest{
     void testLoginLockedUser() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(BASE_URL);
+        slowDown();
         loginPage.login("locked_out_user", "secret_sauce");
+        slowDown();
 
         assertTrue(loginPage.isErrorMessageDisplayed(),
                 "Phải hiển thị thông báo lỗi");
+        slowDown();
         assertTrue(loginPage.getErrorMessage().contains("locked out"),
                 "Thông báo phải chứa 'locked out'");
+        slowDown();
     }
 
     @Test
@@ -42,12 +53,16 @@ public class LoginTest extends BaseTest{
     void testLoginInvalidPassword() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(BASE_URL);
+        slowDown();
         loginPage.login("standard_user", "wrong_password");
+        slowDown();
 
         assertTrue(loginPage.isErrorMessageDisplayed(),
                 "Phải hiển thị thông báo lỗi");
+        slowDown();
         assertTrue(loginPage.getErrorMessage().contains("do not match"),
                 "Thông báo phải chứa 'do not match'");
+        slowDown();
     }
 
     @Test
@@ -55,12 +70,16 @@ public class LoginTest extends BaseTest{
     void testLoginEmptyUsername() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(BASE_URL);
+        slowDown();
         loginPage.enterPassword("secret_sauce");
         loginPage.clickLogin();
+        slowDown();
 
         assertTrue(loginPage.isErrorMessageDisplayed(),
                 "Phải hiển thị thông báo lỗi");
+        slowDown();
         assertTrue(loginPage.getErrorMessage().contains("Username is required"),
                 "Thông báo phải chứa 'Username is required'");
+        slowDown();
     }
 }

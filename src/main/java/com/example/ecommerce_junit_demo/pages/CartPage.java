@@ -14,7 +14,7 @@ public class CartPage {
     private final WebDriverWait wait;
     private final By cartItems = By.cssSelector(".cart_item");
     private final By cartItemNames = By.cssSelector(".inventory_item_name");
-
+    private final By checkoutBtn = By.id("checkout");
 
     public CartPage(WebDriver driver) {
         this.driver = driver;
@@ -55,5 +55,10 @@ public class CartPage {
             }
         }
         throw new RuntimeException("Không tìm thấy sản phẩm: " + productName);
+    }
+
+    // Bấm Checkout
+    public void clickCheckout() {
+        driver.findElement(checkoutBtn).click();
     }
 }

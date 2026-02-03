@@ -15,13 +15,16 @@ public class AddToCartTest extends BaseTest{
     void testAddOneProductToCart() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(BASE_URL);
+        slowDown();
         loginPage.login("standard_user", "secret_sauce");
+        slowDown();
 
         InventoryPage inventoryPage = new InventoryPage(driver);
         inventoryPage.addFirstProductToCart();
 
         assertEquals(1, inventoryPage.getCartItemCount(),
                 "Giỏ hàng phải có 1 sản phẩm");
+        slowDown();
     }
 
     @Test
@@ -29,17 +32,23 @@ public class AddToCartTest extends BaseTest{
     void testAddMultipleProductsToCart() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(BASE_URL);
+        slowDown();
         loginPage.login("standard_user", "secret_sauce");
+        slowDown();
 
         InventoryPage inventoryPage = new InventoryPage(driver);
 
         // Thêm 3 sản phẩm
         inventoryPage.addProductToCartByName("Sauce Labs Backpack");
+        slowDown();
         inventoryPage.addProductToCartByName("Sauce Labs Bike Light");
+        slowDown();
         inventoryPage.addProductToCartByName("Sauce Labs Bolt T-Shirt");
+        slowDown();
 
         assertEquals(3, inventoryPage.getCartItemCount(),
                 "Giỏ hàng phải có 3 sản phẩm");
+        slowDown();
     }
 
     @Test
@@ -48,16 +57,21 @@ public class AddToCartTest extends BaseTest{
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(BASE_URL);
         loginPage.login("standard_user", "secret_sauce");
+        slowDown();
 
         InventoryPage inventoryPage = new InventoryPage(driver);
         String productName = "Sauce Labs Backpack";
+        slowDown();
 
         inventoryPage.addProductToCartByName(productName);
+        slowDown();
         inventoryPage.goToCart();
+        slowDown();
 
         CartPage cartPage = new CartPage(driver);
         assertTrue(cartPage.isProductInCart(productName),
                 "Sản phẩm '" + productName + "' phải có trong giỏ hàng");
+        slowDown();
     }
 
     @Test
@@ -66,16 +80,22 @@ public class AddToCartTest extends BaseTest{
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(BASE_URL);
         loginPage.login("standard_user", "secret_sauce");
+        slowDown();
 
         InventoryPage inventoryPage = new InventoryPage(driver);
         inventoryPage.addFirstProductToCart();
+        slowDown();
         inventoryPage.goToCart();
+        slowDown();
 
         CartPage cartPage = new CartPage(driver);
         assertEquals(1, cartPage.getCartItemCount(), "Giỏ phải có 1 sản phẩm");
+        slowDown();
 
         String productName = cartPage.getCartItemNames().get(0);
+        slowDown();
         cartPage.removeItemByName(productName);
         assertEquals(0, cartPage.getCartItemCount(), "Giỏ phải rỗng sau khi xóa");
+        slowDown();
     }
 }

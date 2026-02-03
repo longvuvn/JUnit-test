@@ -22,7 +22,8 @@ public class InventoryPage {
     private final By shoppingCartLink = By.cssSelector(".shopping_cart_link");
     private final By pageTitle = By.cssSelector(".title");
     private final By sortDropdown = By.cssSelector(".product_sort_container");
-
+    private final By addToCartBtn = By.id("add-to-cart-sauce-labs-backpack");
+    private final By cartIcon = By.className("shopping_cart_link");
 
     public InventoryPage(WebDriver driver) {
         this.driver = driver;
@@ -101,5 +102,10 @@ public class InventoryPage {
 
     public void goToCart() {
         driver.findElement(shoppingCartLink).click();
+    }
+
+    // Thêm sản phẩm vào giỏ
+    public void addProductToCart() {
+        driver.findElement(addToCartBtn).click();
     }
 }

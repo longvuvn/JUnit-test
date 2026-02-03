@@ -15,16 +15,21 @@ public class SortFilterTests extends BaseTest{
         // Login
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(BASE_URL);
+        slowDown();
         loginPage.login("standard_user", "secret_sauce");
+        slowDown();
         InventoryPage inventoryPage = new InventoryPage(driver);
         inventoryPage.sortBy("Name (A to Z)");
+        slowDown();
         List<String> productNames = inventoryPage.getAllProductNames();
         assertTrue(productNames.size() > 0, "Phải có sản phẩm");
+        slowDown();
 
         // Kiểm tra sản phẩm đầu tiên
         String firstProduct = productNames.get(0);
         assertTrue(firstProduct.startsWith("Sauce Labs Backpack"),
                 "Sản phẩm đầu tiên phải là 'Sauce Labs Backpack' khi sort A-Z");
+        slowDown();
     }
 
     @Test
@@ -32,13 +37,18 @@ public class SortFilterTests extends BaseTest{
     void testSortProductsByNameZA() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(BASE_URL);
+        slowDown();
         loginPage.login("standard_user", "secret_sauce");
+        slowDown();
         InventoryPage inventoryPage = new InventoryPage(driver);
         inventoryPage.sortBy("Name (Z to A)");
+        slowDown();
         List<String> productNames = inventoryPage.getAllProductNames();
+        slowDown();
         String firstProduct = productNames.get(0);
         assertTrue(firstProduct.contains("Test.allTheThings"),
                 "Sản phẩm đầu tiên phải bắt đầu bằng T khi sort Z-A");
+        slowDown();
     }
 
     @Test
@@ -46,16 +56,21 @@ public class SortFilterTests extends BaseTest{
     void testSortProductsByPriceLowToHigh() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(BASE_URL);
+        slowDown();
         loginPage.login("standard_user", "secret_sauce");
+        slowDown();
         InventoryPage inventoryPage = new InventoryPage(driver);
         inventoryPage.sortBy("Price (low to high)");
+        slowDown();
         List<Double> prices = inventoryPage.getAllProductPrices();
         assertTrue(prices.size() > 1, "Phải có ít nhất 2 sản phẩm");
+        slowDown();
 
         // Kiểm tra giá tăng dần
         for (int i = 0; i < prices.size() - 1; i++) {
             assertTrue(prices.get(i) <= prices.get(i + 1),
                     "Giá phải tăng dần: " + prices.get(i) + " <= " + prices.get(i + 1));
+            slowDown();
         }
     }
 
@@ -64,9 +79,12 @@ public class SortFilterTests extends BaseTest{
     void testProductCount() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open(BASE_URL);
+        slowDown();
         loginPage.login("standard_user", "secret_sauce");
+        slowDown();
         InventoryPage inventoryPage = new InventoryPage(driver);
         int count = inventoryPage.getProductCount();
         assertEquals(6, count, "Saucedemo phải có 6 sản phẩm");
+        slowDown();
     }
 }
